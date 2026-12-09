@@ -71,6 +71,22 @@ nfl_model <- lm(
 
 ```{r}
 # Show a primary figure or table only if it helps answer the question.
+nfl_data |>
+  pivot_longer(
+    cols = -c(season, team, win_percentage),
+    names_to = "predictor",
+    values_to = "value"
+  ) |>
+  ggplot(aes(x = value, y = win_percentage)) +
+  geom_point(alpha = 0.4) +
+  geom_smooth(method = "lm", se = FALSE, color = "royalblue") +
+  facet_wrap(~ predictor, scales = "free_x") +
+  labs(
+    title = "Win Percentage vs. Team Statistics",
+    x = NULL,
+    y = "Win Percentage"
+  ) +
+  theme_minimal()
 ```
 
 ## Going beyond the baseline
