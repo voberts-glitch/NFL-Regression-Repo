@@ -24,6 +24,12 @@ We use NFL team statistics from the SCORE Sports Data Repository, with each obse
 
 **Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
 
+
+## Baseline Regression Model
+
+We begin with simple linear regression models to examine the individual relationships between NFL team statistics and winning percentage. This provides a straightforward baseline for evaluating how well individual statistics explain variation in team performance. Each model uses winning percentage as the response variable and one team statistic as the explanatory variable. We chose this approach because it allows us to examine the direction and strength of each relationship before accounting for multiple predictors simultaneously.
+
+
 ```{r}
 # Load packages and data, document preparation, and fit the baseline.
 library(tidyverse)
