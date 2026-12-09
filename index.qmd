@@ -14,6 +14,10 @@ This template suggests one way to tell the story. You may rename, combine, or re
 
 ## The question
 
+NFL teams continually seek ways to improve their performance and gain a competitive advantage. Understanding which team statistics are most strongly associated with winning can provide valuable insight into the factors that distinguish successful teams. This analysis investigates the following question: **Which NFL team statistics are the strongest predictors of team winning percentage?**
+
+We use NFL team statistics from the SCORE Sports Data Repository, with each observation representing an NFL team. Winning percentage serves as our response variable and was calculated using each team's wins relative to its total games played. Our explanatory variables include completion percentage, average air yards, offensive and defensive Expected Points Added (EPA), and offensive success rate. One important limitation is that this is observational data, so identified relationships should be interpreted as associations rather than causal effects. Additionally, team-level statistics may not capture other influences on winning, such as injuries, individual player performance, and coaching decisions.
+
 **In one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering.**
 
 ## What the baseline shows
