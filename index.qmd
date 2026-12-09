@@ -96,8 +96,11 @@ nfl_data |>
 ```
 
 ## Going beyond the baseline
+--LASSO reduced the model while prioritizing prediction--
+Since there was multicollinearity among the predictors and our goal was prediction, we used LASSO to shrink coefficients and simplify the model. We compared models using AIC, BIC, and cross-validation, and LASSO performed best for prediction.
 
-**Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
+--Cross-validation checked predictive performance--
+We used cross-validation to compare how well the models predicted data not used to fit them. This supports our choice of LASSO as the best predictive model. Since our goal was prediction, we treated the remaining multicollinearity as a limitation when interpreting individual predictors.
 
 ### Multicollinearity and Outliers
 
