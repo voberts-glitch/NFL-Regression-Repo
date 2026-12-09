@@ -22,6 +22,47 @@ This template suggests one way to tell the story. You may rename, combine, or re
 
 ```{r}
 # Load packages and data, document preparation, and fit the baseline.
+library(tidyverse)
+library(gg_plot2)
+
+nfl_data <- read_csv("nfl-team-statistics.csv") |>
+  filter(season >= 2017) |>
+  mutate(win_percentage = (wins + 0.5 * ties) / (wins + losses + ties),
+  giveaways = offense_n_interceptions + offense_n_fumbles_lost_pass + offense_n_fumbles_lost_run,
+  takeaways = defense_n_interceptions + defense_n_fumbles_lost_pass + defense_n_fumbles_lost_run,
+  turnover_margin = takeaways - giveaways,
+  defense_total_plays = defense_n_plays_pass + defense_n_plays_run,
+  offense_ave_air_yards = as.numeric(offense_ave_air_yards)
+  )  |>
+  select(
+    season,
+    team,
+    win_percentage,
+    turnover_margin,
+    offense_completion_percentage,
+    offense_ave_air_yards,
+    offense_total_epa_pass,
+    offense_total_epa_run,
+    offense_success_rate_pass,
+    offense_success_rate_run,
+    defense_total_epa_pass,
+    defense_total_epa_run,
+    defense_total_plays
+  )
+
+nfl_model <- lm(
+  win_percentage ~ turnover_margin +
+    offense_completion_percentage +
+    offense_ave_air_yards +
+    offense_total_epa_pass +
+    offense_total_epa_run +
+    offense_success_rate_pass +
+    offense_success_rate_run +
+    defense_total_epa_pass +
+    defense_total_epa_run +
+    defense_total_plays,
+  data = nfl_data
+)
 ```
 
 ```{r}
@@ -68,3 +109,4 @@ Details are in the [AI-use record](ai-use.qmd).
 - **Repository:** Replace with your repository URL.
 - [AI-use record](ai-use.qmd)
 - **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+
