@@ -140,6 +140,11 @@ nfl_data |>
 
 >
 
+### Several Teams Have a Disproportionate Influence on the Model
+
+Our Cook's distance analysis identified five potentially influential observations: the 2021 Las Vegas Raiders, 2022 Minnesota Vikings, 2021 Pittsburgh Steelers, 2017 Cleveland Browns, and 2020 Atlanta Falcons. All five observations exceeded the reference threshold of \(4/n\) and fell outside the Cook's distance contours on the residuals versus leverage plot.
+
+These findings suggest that the five teams have a disproportionate influence on the fitted regression model. Their influence may result from unusually large prediction errors, high leverage, or a combination of both. This raises the possibility that some regression estimates could be sensitive to individual teams rather than reflecting patterns consistent across the entire dataset. We retain these observations because they represent legitimate NFL seasons and performances, but recognize their potential influence when interpreting our results.
 
 ### Replace with another question or finding
 
