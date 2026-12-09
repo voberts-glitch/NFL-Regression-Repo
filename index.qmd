@@ -99,13 +99,47 @@ nfl_data |>
 
 **Use two STAT 330 method families. Give each part a descriptive heading that states the question or finding, not an assignment label. Explain why you chose each method, how you checked it, and what it adds to the answer.**
 
-### Replace with a question or finding
+### Multicollinearity and Outliers
 
-**Present one method and its most useful evidence.**
+**Multicollinearity**
 
 ```{r}
 # Analysis code for this part.
+covs <- nfl_data |> 
+    select(-win_percentage) |>
+    select(-team) |>
+    select(-season)
+
+cor_mat <- cor(covs)
+
+corrplot(cor_mat, method = "color", type = "upper",
+         addCoef.col = "black", number.cex = 0.7,
+         tl.col = "black", tl.srt = 45,
+         diag = FALSE)
+
+vif(nfl_model)
 ```
+
+>
+
+**Outliers**
+
+```{r}
+plot(nfl_model, which = 5)
+
+nfl_cook <- cooks.distance(nfl_model)
+
+nfl_data |>
+  mutate(cooks_d = nfl_cook) |>
+  arrange(desc(cooks_d)) |>
+  select(season, team, win_percentage, cooks_d) |>
+  head(5)
+
+4/nobs(nfl_model)
+```
+
+>
+
 
 ### Replace with another question or finding
 
