@@ -33,7 +33,12 @@ We begin with simple linear regression models to examine the individual relation
 ```{r}
 # Load packages and data, document preparation, and fit the baseline.
 library(tidyverse)
-library(gg_plot2)
+library(ggplot2)
+library(corrplot)
+library(bestglm)
+library(car)
+library(glmnet)
+set.seed(10) 
 
 nfl_data <- read_csv("nfl-team-statistics.csv") |>
   filter(season >= 2017) |>
