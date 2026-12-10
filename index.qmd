@@ -40,7 +40,7 @@ library(car)
 library(glmnet)
 set.seed(10) 
 
-nfl_data <- read_csv("nfl-team-statistics.csv") |>
+nfl_data <- read_csv("../nfl-team-statistics.csv") |>
   filter(season >= 2017) |>
   mutate(win_percentage = (wins + 0.5 * ties) / (wins + losses + ties),
   giveaways = offense_n_interceptions + offense_n_fumbles_lost_pass + offense_n_fumbles_lost_run,
