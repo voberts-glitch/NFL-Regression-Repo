@@ -155,6 +155,78 @@ These findings suggest that the five teams have a disproportionate influence on 
 
 ```{r}
 # Analysis code for this part.
+dat <- nfl_data |> select(-season, -team)   # response + 10 predictors only
+n_rep <- 20
+k <- 10
+to_bg <- function(df) {
+  df |> as.data.frame() |> rename(y = win_percentage) |> relocate(y, .after = last_col())
+}
+
+cv_once <- function(dat, k) {
+  folds <- sample(rep(1:k, length.out = nrow(dat)))
+  map_dfr(1:k, function(i) {
+    train <- dat[folds != i, ]
+    test  <- dat[folds == i, ]
+
+    full <- lm(win_percentage ~ ., data = train)
+    aic <- bestglm(to_bg(train), IC = "AIC", family = gaussian)$BestModel
+    bic <- bestglm(to_bg(train), IC = "BIC", family = gaussian)$BestModel
+
+    x_tr <- model.matrix(win_percentage ~ ., train)[, -1]
+    x_te <- model.matrix(win_percentage ~ ., test)[, -1]
+    lasso <- cv.glmnet(x_tr, train$win_percentage, alpha = 1)
+
+    tibble(
+      actual = test$win_percentage,
+      Full   = predict(full, test),
+      AIC    = predict(aic, test),
+      BIC    = predict(bic, test),
+      Lasso  = as.numeric(predict(lasso, x_te, s = "lambda.1se"))
+    )
+  })
+}
+
+cv_results <- map_dfr(1:n_rep, \(r) cv_once(dat, k) |> mutate(rep = r)) |>
+  pivot_longer(Full:Lasso, names_to = "model", values_to = "pred") |>
+  group_by(rep, model) |>
+  summarise(rmse = sqrt(mean((actual - pred)^2)), .groups = "drop")
+
+cv_results |>
+  group_by(model) |>
+  summarise(mean_rmse = mean(rmse), sd_rmse = sd(rmse))
+
+cv_results |>
+  ggplot(aes(x = reorder(model, rmse), y = rmse)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Cross-validated RMSE (win percentage)",
+       title = "Predictive error by model, 20 repeats of 10-fold CV") +
+  theme_minimal()
+```
+
+> ahdoifh aiowh
+
+**Fitted Lasso Model**
+
+$$
+\begin{aligned}
+\widehat{\text{win\%}} ={}& \widehat{\beta}_0 + \widehat{\beta}_1\text{TO\_margin} + \widehat{\beta}_2\text{off\_pass\_EPA} + \widehat{\beta}_3\text{off\_run\_EPA} + \widehat{\beta}_4\text{off\_pass\_SR} \\
+& + \widehat{\beta}_5\text{off\_run\_SR} + \widehat{\beta}_6\text{def\_pass\_EPA} + \widehat{\beta}_7\text{def\_run\_EPA}
+\end{aligned}
+$$
+Where TO_margin is turnover margin, EPA is expected points added (season total), SR is success rate, and off/def denote offense/defense.
+
+```{r}
+# 1. Find the model: the variables the lasso keeps
+x_all    <- model.matrix(win_percentage ~ ., dat)[, -1]
+lasso_cv <- cv.glmnet(x_all, dat$win_percentage, alpha = 1)
+
+coefs <- coef(lasso_cv, s = "lambda.1se")
+kept  <- setdiff(rownames(coefs)[as.numeric(coefs) != 0], "(Intercept)")
+
+lasso_formula <- reformulate(kept, response = "win_percentage")
+lasso_model   <- lm(lasso_formula, data = dat)
+
+summary(lasso_model)
 ```
 
 ## A new direction with AI
