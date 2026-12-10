@@ -233,6 +233,88 @@ LASSO retained seven predictors of win percentage. Higher turnover margin and of
 
 ```{r}
 # Implement the verified extension or show its most useful result.
+
+library(ranger)
+
+## Random Forest Model
+
+```{r}
+# Fit random forest model
+set.seed(330)
+
+rf_model <- ranger(
+  win_pct ~ TO_margin + off_pass_EPA +
+    off_run_EPA + off_pass_SR + off_run_SR +
+    def_pass_EPA + def_run_EPA,
+  data = nfl_train,
+  num.trees = 1000,
+  mtry = 2,
+  min.node.size = 5,
+  importance = "permutation"
+)
+
+# View model results
+rf_model
+```
+
+## Random Forest Predictions
+
+```{r}
+# Predict winning percentage on testing data
+rf_predictions <- predict(
+  rf_model,
+  data = nfl_test
+)$predictions
+
+# Calculate random forest RMSE
+rf_rmse <- sqrt(mean(
+  (nfl_test$win_pct - rf_predictions)^2
+))
+
+rf_rmse
+```
+
+## Random Forest Variable Importance
+
+```{r}
+# Extract variable importance
+rf_importance <- sort(
+  rf_model$variable.importance,
+  decreasing = TRUE
+)
+
+rf_importance
+
+# Plot variable importance
+barplot(
+  rf_importance,
+  main = "Random Forest Variable Importance",
+  xlab = "Predictor",
+  ylab = "Importance",
+  las = 2
+)
+```
+
+
+## Model Comparison
+
+```{r}
+# Calculate lasso RMSE using the same testing observations
+# Replace lasso_predictions with your existing lasso predictions
+
+lasso_rmse <- sqrt(mean(
+  (nfl_test$win_pct - lasso_predictions)^2
+))
+
+# Compare model performance
+model_comparison <- data.frame(
+  Model = c("Lasso", "Random Forest"),
+  RMSE = c(lasso_rmse, rf_rmse)
+)
+
+model_comparison
+```
+
 ```
 
 Details are in the [AI-use record](ai-use.qmd).
