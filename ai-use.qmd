@@ -22,17 +22,18 @@ Paste the exact prompts that shaped the extension. Include the customized extens
 ## My decisions
 
 - **Accepted:** What useful advice did you use?
-We acce[ted the advoce that the AI had to create a Random Forest model to check for non-linearity relationships and interactions between predictors.
+We accepted the advice that the AI had to create a Random Forest model to check for non-linear relationships and interactions between predictors. We used comaparative tables and box plots that the AI provided and added them to our analysis.
 
 - **Changed:** What did you adapt to fit your data or goals?
-
+At first we got a model strictly using the mean win percentage that we removed to make the graphs more readable. 
 
 
 - **Rejected or corrected:** What advice was unsuitable, unnecessary, or wrong?
+The Ai gave us a chunk of data describing variable importance that was redundant. We removed it completly from the analysis. AI gave us two suggestions that were also not helpful or applicable to our prompt. 
 
 **Connection to the final case study:** Identify where the extension's method and result appear on the final page and how they strengthen the course-based analysis.
 
-These methods strengthen the corse based analysis by getting rid of noise, and by making each predictor more effeicent, thereby giving us a more accurate and consistent model. 
+The Random Forest model that we ran is located directly underneath the Random Forest Analysis Asissted By AI section. It shows that there is non-linearity in some predictors and it built us a model and an analysis that accounts for the non-linearity. 
 
 ## Independent verification
 
