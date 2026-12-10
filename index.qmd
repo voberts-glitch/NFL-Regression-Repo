@@ -208,7 +208,9 @@ cv_results |>
   theme_minimal()
 ```
 
-> ahdoifh aiowh
+Since there was multicollinearity among the predictors and our goal was prediction, we used LASSO to shrink coefficients and simplify the model. We compared models using AIC, BIC, and cross-validation, and LASSO performed best for prediction.
+
+We used cross-validation to compare how well the models predicted data not used to fit them. This supports our choice of LASSO as the best predictive model. Since our goal was prediction, we treated the remaining multicollinearity as a limitation when interpreting individual predictors.
 
 **Fitted Lasso Model**
 
