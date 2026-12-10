@@ -8,22 +8,11 @@ description: "A regression analysis of NFL team statistics and win percentage."
 
 **Narrative word count:** Replace with a number from 750 to 1,000.
 
-::: {.callout-tip}
-This template suggests one way to tell the story. You may rename, combine, or reorder headings and add, remove, or move code chunks. Use plots, tables, selected model output, and prose in whatever combination best communicates your evidence. Keep every required part easy to find, use no more than four primary figures or tables, and delete this note and all bold prompts before submitting.
-:::
-
 ## The question
 
 NFL teams continually seek ways to improve their performance and gain a competitive advantage. Understanding which team statistics are most strongly associated with winning can provide valuable insight into the factors that distinguish successful teams. This analysis investigates the following question: **Which NFL team statistics are the strongest predictors of team winning percentage?**
 
 We use NFL team statistics from the SCORE Sports Data Repository, with each observation representing an NFL team. Winning percentage serves as our response variable and was calculated using each team's wins relative to its total games played. Our explanatory variables include completion percentage, average air yards, offensive and defensive Expected Points Added (EPA), and offensive success rate. One important limitation is that this is observational data, so identified relationships should be interpreted as associations rather than causal effects. Additionally, team-level statistics may not capture other influences on winning, such as injuries, individual player performance, and coaching decisions.
-
-**In one or two short paragraphs, introduce the setting, audience, focused research question, data source, observational unit, response, important predictors, and one important data limitation. Lead with what makes the question worth answering.**
-
-## What the baseline shows
-
-**Describe and justify a simple course-based baseline regression model. Interpret the result that best establishes the rest of the story, including its direction, magnitude, scale, and uncertainty. Explain one limitation or unresolved pattern that motivates deeper analysis.**
-
 
 ## Baseline Regression Model
 
@@ -128,7 +117,7 @@ corrplot(cor_mat, method = "color", type = "upper",
 vif(nfl_model)
 ```
 
->
+
 
 **Outliers**
 
@@ -145,8 +134,6 @@ nfl_data |>
 
 4/nobs(nfl_model)
 ```
-
->
 
 ### Several Teams Have a Disproportionate Influence on the Model
 
@@ -238,6 +225,8 @@ lasso_model   <- lm(lasso_formula, data = dat)
 summary(lasso_model)
 ```
 
+LASSO retained seven predictors of win percentage. Higher turnover margin and offensive passing EPA, and lower defensive passing and rushing EPA allowed, were associated with higher win percentage (all p < .001 in the new, simpler model), along with offensive running epa, and success rates for offense and defense. Offensive success rate had the largest standardized coefficient. In practical terms, one additional net turnover was associated with about 0.47 percentage points of win percentage. Although in-sample R² was .797, cross-validated RMSE was 9.4 percentage points (about 1.6 wins per 17-game season), so individual team predictions remain uncertain. Multicollinearity, influential team seasons, and the observational design limit interpretation of individual coefficients and preclude causal claims. Testing the model on a later season would provide a stricter assessment of out-of-sample prediction.
+
 ## A new direction with AI
 
 **Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
@@ -249,9 +238,9 @@ summary(lasso_model)
 Details are in the [AI-use record](ai-use.qmd).
 
 ## Summary
-LASSO retained seven predictors of win percentage. Higher turnover margin and offensive passing EPA, and lower defensive passing and rushing EPA allowed, were associated with higher win percentage (all p < .001 in the [post-selection OLS refit]), along with [other three]. [Predictor] had the largest standardized coefficient. In practical terms, one additional net turnover was associated with about 0.47 percentage points of win percentage. Although in-sample R² was .797, cross-validated RMSE was 9.4 percentage points (about 1.6 wins per 17-game season), so individual team predictions remain uncertain. Multicollinearity, influential team seasons, and the observational design limit interpretation of individual coefficients and preclude causal claims. Testing the model on a later season would provide a stricter assessment of out-of-sample prediction.
-## Data and code
 
+
+## Data and code
 - **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
 - **Repository:** Replace with your repository URL.
 - [AI-use record](ai-use.qmd)
