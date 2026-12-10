@@ -248,10 +248,8 @@ summary(lasso_model)
 
 Details are in the [AI-use record](ai-use.qmd).
 
-## What this means
-
-**Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.**
-
+## Summary
+LASSO retained seven predictors of win percentage. Higher turnover margin and offensive passing EPA, and lower defensive passing and rushing EPA allowed, were associated with higher win percentage (all p < .001 in the [post-selection OLS refit]), along with [other three]. [Predictor] had the largest standardized coefficient. In practical terms, one additional net turnover was associated with about 0.47 percentage points of win percentage. Although in-sample R² was .797, cross-validated RMSE was 9.4 percentage points (about 1.6 wins per 17-game season), so individual team predictions remain uncertain. Multicollinearity, influential team seasons, and the observational design limit interpretation of individual coefficients and preclude causal claims. Testing the model on a later season would provide a stricter assessment of out-of-sample prediction.
 ## Data and code
 
 - **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
