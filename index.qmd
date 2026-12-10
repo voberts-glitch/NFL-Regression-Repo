@@ -212,6 +212,8 @@ Since there was multicollinearity among the predictors and our goal was predicti
 
 We used cross-validation to compare how well the models predicted data not used to fit them. This supports our choice of LASSO as the best predictive model. Since our goal was prediction, we treated the remaining multicollinearity as a limitation when interpreting individual predictors.
 
+The final LASSO model left us with these seven predictors: TO_margin, off_pass_EPA, off_run_EPA, off_pass_SR, off_run_SR, def_pass_EPA, def_run_EPA
+
 **Fitted Lasso Model**
 
 $$
@@ -256,4 +258,3 @@ Details are in the [AI-use record](ai-use.qmd).
 - **Repository:** Replace with your repository URL.
 - [AI-use record](ai-use.qmd)
 - **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
-
