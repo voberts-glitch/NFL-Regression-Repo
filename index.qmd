@@ -154,9 +154,9 @@ Our Cook's distance analysis identified five potentially influential observation
 
 These findings suggest that the five teams have a disproportionate influence on the fitted regression model. Their influence may result from unusually large prediction errors, high leverage, or a combination of both. This raises the possibility that some regression estimates could be sensitive to individual teams rather than reflecting patterns consistent across the entire dataset. We retain these observations because they represent legitimate NFL seasons and performances, but recognize their potential influence when interpreting our results.
 
-### Replace with another question or finding
+### Shrinkage Through Cross Validation and Comparison
 
-**Present a method from a different family and its most useful evidence. Combine this with the preceding subsection if that creates a clearer story.**
+**Cross Validation RMSEs**
 
 ```{r}
 # Analysis code for this part.
