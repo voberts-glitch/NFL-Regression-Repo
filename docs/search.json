@@ -32,7 +32,7 @@
     "href": "ai-use.html#independent-verification",
     "title": "AI Use and Verification",
     "section": "Independent verification",
-    "text": "Independent verification\n\nCheck and result: Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.\nCheck and result: Replace with a different check and what you learned.\n\nLink or cite verification sources where appropriate. A second AI response does not count as independent verification."
+    "text": "Independent verification\n\nCheck #1: Our first check was doing a cross-validation comparison between the AI made model and our class level models.\nCheck #2: We built box-plots to interpret what the AI gave us to make sure it fell in line with our summary.\n\nLink or cite verification sources where appropriate. A second AI response does not count as independent verification."
   },
   {
     "objectID": "ai-use.html#remaining-limitation",
@@ -95,7 +95,7 @@
     "href": "index.html#data-and-code",
     "title": "What Team Statistics Predict NFL Win Percentage?",
     "section": "Data and code",
-    "text": "Data and code\n\nData: Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.\nRepository: Replace with your repository URL.\nAI-use record\nOther sources: https://data.scorenetwork.org/football/nfl-team-statistics.html"
+    "text": "Data and code\n\nRepository: https://github.com/voberts-glitch/NFL-Regression-Repo.\nAI-use record\nData: https://data.scorenetwork.org/football/nfl-team-statistics.html"
   },
   {
     "objectID": "index.html#baseline-regression-model",

@@ -31,8 +31,8 @@ The Ai gave us a chunk of data describing variable importance that was redundant
 
 ## Independent verification
 
-1. **Check and result:** Replace with an official source, diagnostic, simulation, manual calculation, comparison with a known method, or another suitable check.
-2. **Check and result:** Replace with a different check and what you learned.
+1. **Check #1:** Our first check was doing a cross-validation comparison between the AI made model and our class level models. 
+2. **Check #2:** We built box-plots to interpret what the AI gave us to make sure it fell in line with our summary.
 
 Link or cite verification sources where appropriate. A second AI response does not count as independent verification.
 

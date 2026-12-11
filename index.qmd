@@ -301,7 +301,6 @@ Details are in the [AI-use record](ai-use.qmd).
 In summary, we began by checking for outlier data and multicollinearity between predictors. We found high multicollinearity between some predictors, which hurts interprebility, so we decided to move forward by finding simpler predictive models. Through cross-validation, we determined that the simplest, most effective model in predicting win percentage only used 7 predictors. Those predictors were turnover margin, offensive EPA for run and pass, offensive success rate for run and pass, and defensive EPA for run and pass. Use of AI to assist in our analysis helped us find that some of our predictors could have a non-linear relationship with win percentage and suggested a Random Forest analysis. We found that this Random Forest analysis gave us a higher cross validated RMSE. This part of our analysis is limited however, because we do not know exactly what predictors are most helpful in predicting win percentage. 
 
 ## Data and code
-- **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
-- **Repository:** Replace with your repository URL.
+- **Repository:** https://github.com/voberts-glitch/NFL-Regression-Repo.
 - [AI-use record](ai-use.qmd)
-- **Other sources:** https://data.scorenetwork.org/football/nfl-team-statistics.html
+- **Data:** https://data.scorenetwork.org/football/nfl-team-statistics.html
