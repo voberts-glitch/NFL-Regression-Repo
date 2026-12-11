@@ -4,17 +4,13 @@ description: "A concise record of AI-supported work on this project."
 author: "Tanner Memmott, Viken Roberts, Clark Fiala"
 ---
 
-This page is a work log, not a second report. Short bullets are welcome. It is separate from the final case study and does not count toward the 750 to 1,000 word range.
-
 ## Starting point
 
-**AI system and date:** Claude 11/5
+**AI system and date:** Claude 12/10
 
 **Before using AI for the required extension, briefly state your question, course-based core model, baseline result, and the specific limitation or opportunity you wanted to address.**
 
 ## Substantive prompts
-
-Paste the exact prompts that shaped the extension. Include the customized extension-selection prompt from the checkpoint and any important implementation follow-ups. Delete unused prompt blocks.
 
 >  I am creating a regression case study in R and Quarto. My question is Which NFL team statistics are the strongest predictors of team winning percentage?. The response is winning percentage, the main predictors are TO_margin, off_pass_EPA, off_run_EPA, off_pass_SR, off_run_SR, def_pass_EPA, def_run_EPA completion percentage, average air yards, offensive and defensive Expected Points Added (EPA), and offensive success rate, and my course-based core model is lasso and . My main result so far is that they should focus on TO_margin, off_pass_EPA, off_run_EPA, off_pass_SR, off_run_SR, def_pass_EPA, def_run_EPA . I found this limitation or opportunity: We have multicollinearity in our predictors, but we have optimized for a prediction based model, is there a different method that may be more useful for a coach? Suggest three feasible extensions that keep the core analysis connected to regression methods taught in my class. One option may be a model not taught in class used as a comparator. For each, explain how it strengthens the same research question, how its result would enter the final case study, the implementation steps, and two ways I could verify it. Do not choose for me.
 
@@ -31,9 +27,7 @@ At first we got a model strictly using the mean win percentage that we removed t
 - **Rejected or corrected:** What advice was unsuitable, unnecessary, or wrong?
 The Ai gave us a chunk of data describing variable importance that was redundant. We removed it completly from the analysis. AI gave us two suggestions that were also not helpful or applicable to our prompt. 
 
-**Connection to the final case study:** Identify where the extension's method and result appear on the final page and how they strengthen the course-based analysis.
-
-The Random Forest model that we ran is located directly underneath the Random Forest Analysis Asissted By AI section. It shows that there is non-linearity in some predictors and it built us a model and an analysis that accounts for the non-linearity. 
+**Connection to the final case study:** The Random Forest model that we ran is located directly underneath the Random Forest Analysis Asissted By AI section. It shows that there is non-linearity in some predictors and it built us a model and an analysis that accounts for the non-linearity. 
 
 ## Independent verification
 
@@ -44,8 +38,8 @@ Link or cite verification sources where appropriate. A second AI response does n
 
 ## Remaining limitation
 
-**State one important uncertainty, failure mode, or limitation that remains.**
+One important uncertainty we have is with the Random Forest analysis in general. We do not have skills from beyond 330 to interpret the models findings outside of cross-validated RMSE. 
 
 ## Other AI use, if any
 
-**Briefly disclose earlier debugging, proofreading, or other AI assistance. Write “None” if there was no other use.**
+**AI was used in debugging code and proofreading summaries.**
