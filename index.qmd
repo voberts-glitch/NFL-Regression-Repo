@@ -6,7 +6,7 @@ date: November, 5, 2026
 description: "A regression analysis of NFL team statistics and win percentage."
 ---
 
-**Narrative word count:** Replace with a number from 750 to 1,000.
+**Narrative word count:** 789
 
 ## The question
 
@@ -27,6 +27,7 @@ library(corrplot)
 library(bestglm)
 library(car)
 library(glmnet)
+library(ranger)
 set.seed(10) 
 
 nfl_data <- read_csv("../nfl-team-statistics.csv") |>
@@ -71,30 +72,8 @@ nfl_model <- lm(
 
 ```{r}
 # Show a primary figure or table only if it helps answer the question.
-nfl_data |>
-  pivot_longer(
-    cols = -c(season, team, win_percentage),
-    names_to = "predictor",
-    values_to = "value"
-  ) |>
-  ggplot(aes(x = value, y = win_percentage)) +
-  geom_point(alpha = 0.4) +
-  geom_smooth(method = "lm", se = FALSE, color = "royalblue") +
-  facet_wrap(~ predictor, scales = "free_x") +
-  labs(
-    title = "Win Percentage vs. Team Statistics",
-    x = NULL,
-    y = "Win Percentage"
-  ) +
-  theme_minimal()
+summary(nfl_model)
 ```
-
-## Going beyond the baseline
---LASSO reduced the model while prioritizing prediction--
-Since there was multicollinearity among the predictors and our goal was prediction, we used LASSO to shrink coefficients and simplify the model. We compared models using AIC, BIC, and cross-validation, and LASSO performed best for prediction.
-
---Cross-validation checked predictive performance--
-We used cross-validation to compare how well the models predicted data not used to fit them. This supports our choice of LASSO as the best predictive model. Since our goal was prediction, we treated the remaining multicollinearity as a limitation when interpreting individual predictors.
 
 ### Multicollinearity and Outliers
 
@@ -199,7 +178,7 @@ Since there was multicollinearity among the predictors and our goal was predicti
 
 We used cross-validation to compare how well the models predicted data not used to fit them. This supports our choice of LASSO as the best predictive model. Since our goal was prediction, we treated the remaining multicollinearity as a limitation when interpreting individual predictors.
 
-The final LASSO model left us with these seven predictors: TO_margin, off_pass_EPA, off_run_EPA, off_pass_SR, off_run_SR, def_pass_EPA, def_run_EPA
+The final LASSO model left us with these seven predictors: TO_margin, off_pass_EPA, off_run_EPA, off_pass_SR, off_run_SR, def_pass_EPA, def_run_EPA.
 
 **Fitted Lasso Model**
 
@@ -227,103 +206,102 @@ summary(lasso_model)
 
 LASSO retained seven predictors of win percentage. Higher turnover margin and offensive passing EPA, and lower defensive passing and rushing EPA allowed, were associated with higher win percentage (all p < .001 in the new, simpler model), along with offensive running epa, and success rates for offense and defense. Offensive success rate had the largest standardized coefficient. In practical terms, one additional net turnover was associated with about 0.47 percentage points of win percentage. Although in-sample R² was .797, cross-validated RMSE was 9.4 percentage points (about 1.6 wins per 17-game season), so individual team predictions remain uncertain. Multicollinearity, influential team seasons, and the observational design limit interpretation of individual coefficients and preclude causal claims. Testing the model on a later season would provide a stricter assessment of out-of-sample prediction.
 
-## A new direction with AI
+## Random Forest Analysis Assisted By AI
+**We found a need in our analysis to account for predictors that might not be fully linear. AI suggested we run a random forest analysis to build a model with non-linear predictors. We compared the random forest model with our previous Lasso, BIC, and AIC models. Results are found in the tables below.**
 
-**Explain the need revealed by your preliminary course-based work, the extension you implemented with AI support, and what it contributes to the same research question. Show its substantive result on this page and summarize your independent checks. If the extension is an untaught comparator, evaluate it against the core course-based model. Link to the AI-use record instead of placing a transcript here.**
 
-```{r}
-# Implement the verified extension or show its most useful result.
-
-library(ranger)
-
-## Random Forest Model
+### Tuning the forest
 
 ```{r}
-# Fit random forest model
-set.seed(330)
+grid <- expand.grid(mtry = 2:6, min.node.size = c(3, 5, 10))
 
-rf_model <- ranger(
-  win_pct ~ TO_margin + off_pass_EPA +
-    off_run_EPA + off_pass_SR + off_run_SR +
-    def_pass_EPA + def_run_EPA,
-  data = nfl_train,
+grid$oob_rmse <- map2_dbl(grid$mtry, grid$min.node.size, \(m, n)
+  sqrt(ranger(win_percentage ~ ., data = dat, num.trees = 500,
+              mtry = m, min.node.size = n, seed = 330)$prediction.error))
+
+best <- grid[which.min(grid$oob_rmse), ]
+
+rf_tuned <- ranger(
+  win_percentage ~ .,
+  data = dat,
   num.trees = 1000,
-  mtry = 2,
-  min.node.size = 5,
-  importance = "permutation"
+  mtry = best$mtry,
+  min.node.size = best$min.node.size,
+  importance = "permutation",
+  seed = 10
 )
 
-# View model results
-rf_model
+rf_tuned
 ```
 
-## Random Forest Predictions
+### Comparing the forest with the course-based models
 
 ```{r}
-# Predict winning percentage on testing data
-rf_predictions <- predict(
-  rf_model,
-  data = nfl_test
-)$predictions
+n_rep <- 20
+k <- 10
+to_bg <- function(df) {
+  df |> as.data.frame() |> rename(y = win_percentage) |> relocate(y, .after = last_col())
+}
 
-# Calculate random forest RMSE
-rf_rmse <- sqrt(mean(
-  (nfl_test$win_pct - rf_predictions)^2
-))
+cv_once <- function(dat, k) {
+  folds <- sample(rep(1:k, length.out = nrow(dat)))
+  map_dfr(1:k, function(i) {
+    train <- dat[folds != i, ]
+    test  <- dat[folds == i, ]
 
-rf_rmse
+    full <- lm(win_percentage ~ ., data = train)
+    aic  <- bestglm(to_bg(train), IC = "AIC", family = gaussian)$BestModel
+    bic  <- bestglm(to_bg(train), IC = "BIC", family = gaussian)$BestModel
+
+    x_tr  <- model.matrix(win_percentage ~ ., train)[, -1]
+    x_te  <- model.matrix(win_percentage ~ ., test)[, -1]
+    lasso <- cv.glmnet(x_tr, train$win_percentage, alpha = 1)
+
+    rf <- ranger(win_percentage ~ ., data = train, num.trees = 500,
+                 mtry = best$mtry, min.node.size = best$min.node.size,
+                 seed = 10)
+
+    tibble(
+      actual = test$win_percentage,
+      Full   = predict(full, test),
+      AIC    = predict(aic, test),
+      BIC    = predict(bic, test),
+      Lasso  = as.numeric(predict(lasso, x_te, s = "lambda.1se")),
+      RF     = predict(rf, test)$predictions
+    )
+  })
+}
+
+cv_results <- map_dfr(1:n_rep, \(r) cv_once(dat, k) |> mutate(rep = r)) |>
+  pivot_longer(Full:RF, names_to = "model", values_to = "pred") |>
+  group_by(rep, model) |>
+  summarise(rmse = sqrt(mean((actual - pred)^2)), .groups = "drop")
+
+cv_results |>
+  group_by(model) |>
+  summarise(mean_rmse = mean(rmse), sd_rmse = sd(rmse)) |>
+  arrange(mean_rmse) |>
+  knitr::kable(digits = 3, col.names = c("Model", "Mean RMSE", "SD across repeats"))
 ```
-
-## Random Forest Variable Importance
 
 ```{r}
-# Extract variable importance
-rf_importance <- sort(
-  rf_model$variable.importance,
-  decreasing = TRUE
-)
-
-rf_importance
-
-# Plot variable importance
-barplot(
-  rf_importance,
-  main = "Random Forest Variable Importance",
-  xlab = "Predictor",
-  ylab = "Importance",
-  las = 2
-)
+cv_results |>
+  ggplot(aes(x = reorder(model, rmse), y = rmse)) +
+  geom_boxplot() +
+  labs(x = NULL, y = "Cross-validated RMSE (win percentage)",
+       title = "Predictive error by model, 20 repeats of 10-fold CV") +
+  theme_minimal()
 ```
 
-
-## Model Comparison
-
-```{r}
-# Calculate lasso RMSE using the same testing observations
-# Replace lasso_predictions with your existing lasso predictions
-
-lasso_rmse <- sqrt(mean(
-  (nfl_test$win_pct - lasso_predictions)^2
-))
-
-# Compare model performance
-model_comparison <- data.frame(
-  Model = c("Lasso", "Random Forest"),
-  RMSE = c(lasso_rmse, rf_rmse)
-)
-
-model_comparison
-```
-
-```
+> The Random Forest model gave us a better predictive model than the previous class based models.
 
 Details are in the [AI-use record](ai-use.qmd).
 
 ## Summary
-
+In summary, we began by checking for outlier data and multicollinearity between predictors. We found high multicollinearity between some predictors, which hurts interprebility, so we decided to move forward by finding simpler predictive models. Through cross-validation, we determined that the simplest, most effective model in predicting win percentage only used 7 predictors. Those predictors were turnover margin, offensive EPA for run and pass, offensive success rate for run and pass, and defensive EPA for run and pass. Use of AI to assist in our analysis helped us find that some of our predictors could have a non-linear relationship with win percentage and suggested a Random Forest analysis. We found that this Random Forest analysis gave us a higher cross validated RMSE. This part of our analysis is limited however, because we do not know exactly what predictors are most helpful in predicting win percentage. 
 
 ## Data and code
 - **Data:** Replace with a working source link or citation and any brief acquisition note needed to reproduce the project.
 - **Repository:** Replace with your repository URL.
 - [AI-use record](ai-use.qmd)
-- **Other sources:** Cite package documentation, articles, code, and other sources that materially informed the work.
+- **Other sources:** https://data.scorenetwork.org/football/nfl-team-statistics.html
